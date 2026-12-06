@@ -7,20 +7,20 @@ Nothing is cleaned or merged here; that is 02_clean.
     python code/01_get_data.py --refresh   downloads everything again
 """
 import hashlib
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
 
 import pandas as pd
-import requests
 
 import helpers
 
 T0 = time.time()
 REFRESH = "--refresh" in sys.argv   # new observations and revisions would then change the data
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ADA-course-project; HEC Lausanne, academic use)"}
 helpers.DATA_RAW.mkdir(parents=True, exist_ok=True)
 print("python", sys.version.split()[0], "| pandas", pd.__version__)
+
 # ---------------------------------------------------------------- 1. what we download
 # One row per file. The daily series build the quarterly stock-bond correlation (about 60 days
 # per quarter); the monthly and quarterly series are predictors, aggregated to quarters in 02_clean.
@@ -75,3 +75,49 @@ catalog["file"] = ["french_ff3_daily.zip" if f else f"fred_{s.lower()}.csv" for 
 catalog["path"] = [helpers.DATA_RAW / name for name in catalog["file"]]
 path_of = dict(zip(catalog["series"], catalog["path"]))
 print(len(catalog), "files:", int(catalog["commit"].sum()), "go into Git,", int((~catalog["commit"]).sum()), "are download-only")
+
+# ---------------------------------------------------------------- 2. download what is missing
+META = helpers.DATA_RAW / "metadata.csv"
+# the metadata table of the previous run: we keep its retrieval dates and compare fingerprints with it
+old = pd.read_csv(META) if META.exists() else pd.DataFrame(columns=["series", "retrieved", "window_sha256"])
+retrieved = dict(zip(old["series"], old["retrieved"]))
+
+
+def download(url, path, tries=3):
+    """Fetch url with curl and save it to path. Tries a few times and refuses web pages."""
+    for attempt in range(1, tries + 1):
+        try:
+            done = subprocess.run(["curl", "-sS", "-L", "--fail", "-m", "60", "-o", str(path), url],
+                                  capture_output=True, text=True)
+            if done.returncode != 0:
+                raise RuntimeError(done.stderr.strip() or f"curl exit code {done.returncode}")
+            if b"<html" in path.read_bytes()[:500].lower():
+                raise ValueError("got a web page instead of data")
+            return
+        except Exception as err:
+            path.unlink(missing_ok=True)   # never keep a half-written or wrong file
+            if attempt == tries:
+                raise
+            print(f"   retry {attempt} for {path.name}: {err}")
+            time.sleep(5 * attempt)
+
+
+failed = []
+for row in catalog.itertuples():
+    if REFRESH or not row.path.exists():
+        try:
+            download(row.url, row.path)
+            retrieved[row.series] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            print("downloaded:", row.series)
+            time.sleep(0.5)   # be polite to the servers
+        except Exception as err:
+            failed.append(row.series)
+            print(f"FAILED:     {row.series} ({err})")
+            if len(failed) >= 3:   # probably no internet or blocked: do not keep waiting
+                print("Stopping after 3 failures.")
+                break
+    else:
+        print("kept:      ", row.series)
+if failed:
+    sys.exit(f"Could not download {failed}. Check the internet connection and run the script again.")
+    
