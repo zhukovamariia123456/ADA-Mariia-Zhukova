@@ -1,0 +1,13 @@
+part,model,flips,flips_called,stays,false_alarms
+development,persistence (baseline),25,0,123,0
+development,tree (baseline),25,9,123,9
+development,bagged (baseline),25,6,123,8
+development,bagged (all),25,8,123,7
+hold-out,persistence (baseline),9,0,10,0
+hold-out,tree (baseline),9,3,10,4
+hold-out,bagged (baseline),9,4,10,2
+hold-out,bagged (all),9,2,10,7
+all forecasts,persistence (baseline),34,0,133,0
+all forecasts,tree (baseline),34,12,133,13
+all forecasts,bagged (baseline),34,10,133,10
+all forecasts,bagged (all),34,10,133,14
