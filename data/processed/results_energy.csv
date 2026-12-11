@@ -1,0 +1,9 @@
+comparison,model,part,difference,low,high
+"baseline, with minus without energy",tree,development,0.0,0.0,0.0
+"baseline, with minus without energy",tree,hold-out,0.0,0.0,0.0
+"all predictors, with minus without energy",tree,development,0.006756756756756757,0.0,0.02027027027027027
+"all predictors, with minus without energy",tree,hold-out,0.0,0.0,0.0
+"baseline, with minus without energy",bagged,development,0.0,-0.02027027027027027,0.006756756756756757
+"baseline, with minus without energy",bagged,hold-out,0.0,0.0,0.0
+"all predictors, with minus without energy",bagged,development,0.013513513513513514,0.0,0.033783783783783786
+"all predictors, with minus without energy",bagged,hold-out,-0.05263157894736842,-0.15789473684210525,0.0
