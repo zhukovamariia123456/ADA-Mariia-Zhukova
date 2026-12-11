@@ -1,0 +1,43 @@
+feature,block,description,timing
+corr_l0,persistence,"stock-bond correlation, quarter just ended",known at quarter end
+corr_l1,persistence,"stock-bond correlation, 1 quarter(s) earlier",known at quarter end
+corr_l2,persistence,"stock-bond correlation, 2 quarter(s) earlier",known at quarter end
+corr_l3,persistence,"stock-bond correlation, 3 quarter(s) earlier",known at quarter end
+core_infl,inflation,"core CPI, year-on-year %",2nd month of quarter
+energy_infl,inflation,"energy CPI, year-on-year %",2nd month of quarter
+headline_infl,inflation,"headline CPI, year-on-year %",2nd month of quarter
+ppi_infl,inflation,"PPI all commodities, year-on-year %",2nd month of quarter
+oil_infl,inflation,"WTI oil price, year-on-year %",2nd month of quarter
+core_pce_infl,inflation,"core PCE prices, year-on-year %",1st month of quarter
+ip_growth,activity,"industrial production, year-on-year %",2nd month of quarter
+payroll_growth,activity,"nonfarm payrolls, year-on-year %",2nd month of quarter
+houst_growth,activity,"housing starts, year-on-year %",2nd month of quarter
+unemployment,activity,"unemployment rate, %",2nd month of quarter
+unemployment_chg,activity,"unemployment rate, change over 12 months (pp)",2nd month of quarter
+gdp_growth,activity,"real GDP, year-on-year % (previous quarter)",one quarter delay
+corr_l0,persistence,"stock-bond correlation, quarter just ended",known at quarter end
+corr_l1,persistence,"stock-bond correlation, 1 quarter(s) earlier",known at quarter end
+corr_l2,persistence,"stock-bond correlation, 2 quarter(s) earlier",known at quarter end
+corr_l3,persistence,"stock-bond correlation, 3 quarter(s) earlier",known at quarter end
+core_infl,inflation,"core CPI, year-on-year %",2nd month of quarter
+energy_infl,inflation,"energy CPI, year-on-year %",2nd month of quarter
+headline_infl,inflation,"headline CPI, year-on-year %",2nd month of quarter
+ppi_infl,inflation,"PPI all commodities, year-on-year %",2nd month of quarter
+oil_infl,inflation,"WTI oil price, year-on-year %",2nd month of quarter
+core_pce_infl,inflation,"core PCE prices, year-on-year %",1st month of quarter
+ip_growth,activity,"industrial production, year-on-year %",2nd month of quarter
+payroll_growth,activity,"nonfarm payrolls, year-on-year %",2nd month of quarter
+houst_growth,activity,"housing starts, year-on-year %",2nd month of quarter
+unemployment,activity,"unemployment rate, %",2nd month of quarter
+unemployment_chg,activity,"unemployment rate, change over 12 months (pp)",2nd month of quarter
+gdp_growth,activity,"real GDP, year-on-year % (previous quarter)",one quarter delay
+fedfunds,policy,"effective federal funds rate, %",3rd month of quarter
+fedfunds_chg,policy,"federal funds rate, change over 12 months (pp)",3rd month of quarter
+tbill3m,policy,"3-month Treasury bill rate, %",3rd month of quarter
+slope_10y1y,policy,yield-curve slope: 10-year minus 1-year yield (pp),last trading day of quarter
+slope_10y3m,policy,slope: 10-year yield minus 3-month bill rate (pp),3rd month of quarter
+y10,policy,"10-year Treasury yield, %",last trading day of quarter
+m2_growth,policy,"M2 money stock, year-on-year %",2nd month of quarter
+stock_vol,uncertainty,"realised stock volatility, annualised %",quarter just ended
+yield_vol,uncertainty,volatility of daily 10-year yield changes (pp),quarter just ended
+credit_spread,uncertainty,Moody's Baa minus Aaa yield (pp),3rd month of quarter
