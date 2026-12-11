@@ -226,3 +226,10 @@ __pycache__/
 .venv/
 .DS_Store
 .vscode/
+
+# raw files we may not redistribute; code/01_get_data.py downloads them again
+data/raw/fred_wtisplc.csv
+data/raw/fred_baa.csv
+data/raw/fred_aaa.csv
+data/raw/fred_usrec.csv
+data/raw/french_ff3_daily.zip
