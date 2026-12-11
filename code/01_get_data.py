@@ -120,4 +120,80 @@ for row in catalog.itertuples():
         print("kept:      ", row.series)
 if failed:
     sys.exit(f"Could not download {failed}. Check the internet connection and run the script again.")
-    
+# ---------------------------------------------------------------- 3. keep licensed files out of Git
+# Moody's forbids copying its yields and the French library states no terms of use, so these files
+# are added to .gitignore and re-downloaded on every fresh clone (Requirement 4.15).
+no_commit = [f"data/raw/{name}" for name in catalog.loc[~catalog["commit"], "file"]]
+gitignore = helpers.ROOT / ".gitignore"
+text = gitignore.read_text() if gitignore.exists() else ""
+missing = [p for p in no_commit if p not in text.splitlines()]
+if missing:
+    with gitignore.open("a") as f:
+        f.write("\n# raw files we may not redistribute; code/01_get_data.py downloads them again\n")
+        f.write("\n".join(missing) + "\n")
+print("added to .gitignore:" if missing else "already in .gitignore:", *no_commit, sep="\n  ")
+
+
+# ---------------------------------------------------------------- 4. metadata
+# One row per file: source, coverage, retrieval date and two fingerprints. window_sha256 covers only
+# the values up to the sample end, so a re-download that revised old numbers is noticed.
+records = []
+for row in catalog.itertuples():
+    if row.series == "FF3_DAILY":
+        data = helpers.read_french_daily(row.path)
+        window = data[["mkt_rf", "rf"]]            # the two columns the project uses
+    else:
+        data = helpers.read_fred_csv(row.path)
+        window = data
+    assert data.index.is_monotonic_increasing and data.index.is_unique, f"{row.series}: dates are not sorted or not unique"
+    valid = data.dropna(how="all") if isinstance(data, pd.DataFrame) else data.dropna()
+    records.append({
+        "series": row.series, "description": row.description, "block": row.block,
+        "frequency": row.frequency, "source": row.source, "url": row.url,
+        "committed": row.commit, "file": row.file,
+        "first": valid.index.min().date(), "last": valid.index.max().date(),
+        "n_obs": len(valid), "n_missing": int(data.isna().sum().sum()),
+        "retrieved": retrieved.get(row.series, "unknown"),
+        "sha256": hashlib.sha256(row.path.read_bytes()).hexdigest()[:16],
+        "window_sha256": helpers.window_hash(window),
+    })
+metadata = pd.DataFrame(records)
+
+# did anything inside the sample window change since the last run?
+before = dict(zip(old["series"], old["window_sha256"]))
+changed = [s for s, h in zip(metadata["series"], metadata["window_sha256"]) if s in before and before[s] != h]
+print("\nvalues inside the sample window changed since the last run for:", changed or "none")
+
+metadata.to_csv(META, index=False)
+print(metadata[["series", "frequency", "first", "last", "n_obs", "n_missing", "retrieved"]].to_string(index=False))
+
+# ---------------------------------------------------------------- 5. checks
+print("\nchecks")
+# 1) the series the model needs must reach back to the start of 1963
+needed = ["DGS10", "DGS1", "CPILFESL", "CPIENGSL", "INDPRO", "FEDFUNDS"]
+firsts = metadata.set_index("series")["first"]
+late = {s: str(firsts[s]) for s in needed if pd.Timestamp(firsts[s]) > pd.Timestamp("1963-01-31")}
+if late:
+    sys.exit(f"These series start too late: {late}")
+
+# 2) gaps in monthly and quarterly series (handled in 02_clean, only reported here)
+for row in catalog[catalog["frequency"] != "daily"].itertuples():
+    s = helpers.read_fred_csv(row.path)
+    gaps = [d.strftime("%Y-%m") for d in s[s.isna()].index]
+    if gaps:
+        print(f"gap: {row.series} has no value for {gaps}")
+
+# 3) how far does the daily stock file go?
+ff = helpers.read_french_daily(path_of["FF3_DAILY"])
+print("Fama/French daily file ends on", ff.index.max().date())
+if ff.index.max() < pd.Timestamp(helpers.SAMPLE_END):
+    print("NOTE: 2026Q3 is incomplete in this file; decide in 02_clean how to treat it")
+
+# 4) days with both a stock return and a 10-year yield (about 60 per quarter are needed)
+dgs10 = helpers.read_fred_csv(path_of["DGS10"])
+win = slice(helpers.SAMPLE_START, helpers.SAMPLE_END)
+both = ff.loc[win, "mkt_rf"].dropna().index.intersection(dgs10.loc[win].dropna().index)
+n_quarters = len(pd.period_range(helpers.SAMPLE_START, helpers.SAMPLE_END, freq="Q"))
+print(f"{len(both)} days with both series over {n_quarters} quarters = {len(both) / n_quarters:.1f} days per quarter")
+print(f"\nAll checks passed. Done in {time.time() - T0:.0f} seconds.")
+
