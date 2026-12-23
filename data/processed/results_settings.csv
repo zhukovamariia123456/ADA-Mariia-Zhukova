@@ -1,0 +1,5 @@
+model,max_depth,min_samples_leaf,learning_rate,trees_or_rounds
+decision tree,1,20,,1
+bagged trees,3,5,,100
+random forest,2,5,,100
+boosted trees,1,5,0.1,100
