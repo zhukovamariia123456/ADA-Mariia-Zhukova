@@ -1,0 +1,16 @@
+size of next correlation,model,quarters,rmse
+smallest,last value (baseline),56,0.29705549479324034
+smallest,AR(1) (baseline),56,0.21826151138021252
+smallest,ridge (baseline),56,0.22205258562781238
+smallest,bagged (baseline),56,0.2543188486219884
+smallest,forest (baseline),56,0.2443565004570586
+middle,last value (baseline),55,0.31657481590604986
+middle,AR(1) (baseline),55,0.29102724339090447
+middle,ridge (baseline),55,0.27146362758040443
+middle,bagged (baseline),55,0.26013555434495406
+middle,forest (baseline),55,0.24896365221363712
+largest,last value (baseline),56,0.19124364436972482
+largest,AR(1) (baseline),56,0.2917595426657008
+largest,ridge (baseline),56,0.31272297314057695
+largest,bagged (baseline),56,0.30743832321240594
+largest,forest (baseline),56,0.3290418884294246
