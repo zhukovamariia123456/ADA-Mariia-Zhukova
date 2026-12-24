@@ -1,0 +1,10 @@
+predictor set,"tree, development","bagged, development","tree, hold-out","bagged, hold-out"
+baseline,+0.000,-0.014,-0.053,+0.105
+"baseline, no energy inflation",+0.000,-0.014,-0.053,+0.105
++ lagged correlations,+0.000,-0.027,-0.053,-0.158
++ inflation block,-0.014,-0.020,-0.053,+0.053
++ activity block,+0.000,-0.027,-0.053,+0.105
++ policy block,-0.007,+0.014,-0.158,-0.368*
++ uncertainty block,+0.000,-0.034,-0.053,+0.105
+all predictors,+0.007,+0.007,-0.158,-0.263
+"all, no energy inflation",+0.000,-0.007,-0.158,-0.211

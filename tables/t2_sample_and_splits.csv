@@ -1,0 +1,10 @@
+item,value
+labelled quarters (forecast origins),"255, from 1962Q4 to 2026Q2"
+predictors,26 in 5 blocks
+training quarters before the first forecast,88
+development forecasts,"148, 1985Q1 to 2021Q4"
+hold-out forecasts,"19, 2022Q1 to 2026Q3"
+"sign changes (persistence wrong), development",25 of 148
+"sign changes (persistence wrong), hold-out",9 of 19
+"positive correlation, development",44.6%
+"positive correlation, hold-out",63.2%

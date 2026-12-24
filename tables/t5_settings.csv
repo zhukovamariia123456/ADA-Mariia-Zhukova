@@ -1,0 +1,11 @@
+target,model,chosen setting
+sign,decision tree,"max depth 1, min leaf 20"
+sign,bagged trees,"max depth 3, min leaf 5, 100 trees"
+sign,random forest,"max depth 2, min leaf 5, 100 trees"
+sign,boosted trees,"max depth 1, min leaf 5, learning rate 0.1, 100 rounds"
+size of the correlation,bagged,"max depth 3, min leaf 5"
+size of the correlation,forest,"max depth 6, min leaf 5"
+size of the correlation,ridge,alpha 0.1
+size of the correlation,tree,"max depth 3, min leaf 5"
+"sign, with PCA",bagged,2 components
+"sign, with PCA",forest,3 components
