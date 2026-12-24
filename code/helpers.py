@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_RAW = ROOT / "data" / "raw"
 DATA_PROCESSED = ROOT / "data" / "processed"
 FIGURES = ROOT / "figures"
+TABLES = ROOT / "tables"
 
 # sample window of the project: 1963Q1 to 2026Q3
 SAMPLE_START = "1963-01-01"
@@ -58,4 +59,3 @@ def window_hash(obj, end=SAMPLE_END):
     part = obj.loc[:end]
     part = part.dropna(how="all") if isinstance(part, pd.DataFrame) else part.dropna()
     return hashlib.sha256(part.round(8).to_csv().encode()).hexdigest()[:16]
-    
