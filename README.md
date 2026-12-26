@@ -6,7 +6,7 @@ Advanced Data Analytics, HEC Lausanne, autumn 2026. Author: Mariia Zhukova.
 
 Stocks and 10-year Treasuries sometimes move together and sometimes offset each other. For each quarter I compute the correlation between the daily market return and the daily bond return (minus the change in the 10-year yield), and I try to predict the sign of next quarter's correlation from macroeconomic conditions known at the end of this quarter. A persistence benchmark ("next quarter has the same sign as this one") is compared with a decision tree, bagged trees, a random forest and boosted trees, in a walk-forward design that respects publication lags. The sample covers 1963Q1 to 2026Q3, and the last 19 quarters (2022Q1 to 2026Q3) are kept as a hold-out. The project also tests whether energy inflation adds information beyond core inflation, checks the 5-year yield instead of the 10-year, forecasts the size of the correlation as well as its sign, and tries principal components of the predictors.
 
-The paper is `paper.pdf` in the project root and the recording is https://drive.google.com/drive/folders/16KGJhQ3thy7xsEHBpV6oveRoWOpWF4Q3?usp=sharing. Everybody with a link should be able to access it. 
+The paper is `ADA_Mariia_Zhukova.pdf` in the project root and the recording is https://drive.google.com/drive/folders/16KGJhQ3thy7xsEHBpV6oveRoWOpWF4Q3?usp=sharing. Everybody with a link should be able to access it. 
 
 ## Quick start
 
